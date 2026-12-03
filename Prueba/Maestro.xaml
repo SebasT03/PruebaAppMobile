@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Prueba.Maestro"
+             Title="Vehículos">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label
+                Text="MANTENIMIENTO VEHICULAR"
+                FontSize="22"
+                FontAttributes="Bold"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" Placeholder="Ingrese el Id del vehículo" Keyboard="Numeric" />
+
+            <Label Text="Placa" />
+            <Entry x:Name="PlacaEntry" Placeholder="Ingrese la placa (ej. ABC-1234)" />
+
+            <Label Text="Marca" />
+            <Entry x:Name="MarcaEntry" Placeholder="Ingrese la marca del vehículo" />
+
+            <Label Text="Modelo" />
+            <Entry x:Name="ModeloEntry" Placeholder="Ingrese el modelo del vehículo" />
+
+            <Label Text="Año" />
+            <Entry x:Name="AnioEntry" Placeholder="Ingrese el año del vehículo" Keyboard="Numeric" />
+
+            <Label Text="Kilometraje actual" />
+            <Entry x:Name="KilometrajeEntry" Placeholder="Ingrese el kilometraje actual" Keyboard="Numeric" />
+
+            <Button x:Name="cmdLeer" Text="Leer Vehículo y Mantenimientos" Clicked="cmdLeer_Clicked" />
+            <Button x:Name="cmdCrear" Text="Crear Vehículo" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Vehículo" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Vehículo" Clicked="cmdBorrar_Clicked" />
+
+            <Label x:Name="VehiculoInfoLabel" FontSize="13" TextColor="Gray" />
+            <Label Text="Mantenimientos del vehículo" FontAttributes="Bold" Margin="0,4,0,0" />
+
+            <CollectionView
+                x:Name="MantenimientosCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="MantenimientosCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="8">
+                            <Label Text="{Binding TipoServicio}" FontAttributes="Bold" />
+                            <Label Text="{Binding Fecha}" FontSize="12" />
+                            <Label Text="{Binding Taller}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdNuevoMantenimiento" Text="Nuevo Mantenimiento" Clicked="cmdNuevoMantenimiento_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Prueba.MainPage"
+             Title="Mantenimiento">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,10"
+            Spacing="15">
+
+            <Label
+                Text="Detalle de Mantenimiento"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="28"
+                HorizontalOptions="Center" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" Placeholder="Ingrese el Id del mantenimiento" Keyboard="Numeric" />
+
+            <Label Text="Vehículo Id" />
+            <Entry x:Name="VehiculoIdEntry" Placeholder="Ingrese el Id del vehículo" Keyboard="Numeric" />
+
+            <Label Text="Fecha" />
+            <Entry x:Name="FechaEntry" Placeholder="yyyy-MM-dd (ej. 2026-12-03)" />
+
+            <Label Text="Tipo de servicio" />
+            <Entry x:Name="TipoServicioEntry" Placeholder="Ej. Cambio de aceite, Frenos, Alineación" />
+
+            <Label Text="Costo" />
+            <Entry x:Name="CostoEntry" Placeholder="Ingrese el costo del servicio" Keyboard="Numeric" />
+
+            <Label Text="Taller" />
+            <Entry x:Name="TallerEntry" Placeholder="Ingrese el nombre del taller" />
+
+            <Button x:Name="cmdCrear" Text="Insertar Mantenimiento" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdLeer" Text="Leer Mantenimiento" Clicked="cmdLeer_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Mantenimiento" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Mantenimiento" Clicked="cmdBorrar_Clicked" />
+
+            <Button x:Name="cmdVolver" Text="Volver a Vehículos" Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
